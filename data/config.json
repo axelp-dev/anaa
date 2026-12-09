@@ -1,0 +1,62 @@
+{
+  "feeds": [
+    {
+      "name": "Quanta Magazine",
+      "url": "https://api.quantamagazine.org/feed/"
+    },
+    {
+      "name": "The Conversation FR",
+      "url": "https://theconversation.com/fr/articles.atom"
+    },
+    {
+      "name": "ESA Space Science",
+      "url": "https://www.esa.int/rssfeed/Our_Activities/Space_Science"
+    },
+    {
+      "name": "NASA - ISS",
+      "url": "https://www.nasa.gov/feed/"
+    },
+    {
+      "name": "NASA - Technology",
+      "url": "https://www.nasa.gov/technology/feed/"
+    },
+    {
+      "name": "The Conversation - Politique & Société",
+      "url": "https://theconversation.com/fr/politique/articles.atom"
+    },
+    {
+      "name": "The Conversation - Économie & Entreprise",
+      "url": "https://theconversation.com/fr/economie/articles.atom"
+    },
+    {
+      "name": "CNRS - Le Journal",
+      "url": "https://lejournal.cnrs.fr/rss"
+    },
+    {
+      "name": "IRIS",
+      "url": "https://www.iris-france.org/feed/"
+    },
+    {
+      "name": "Diploweb",
+      "url": "https://www.diploweb.com/spip.php?page=backend"
+    },
+    {
+      "name": "Conseil d'État - Actualités",
+      "url": "https://www.conseil-etat.fr/rss/actualites"
+    },
+    {
+      "name": "Vie-publique.fr",
+      "url": "https://www.vie-publique.fr/actualites-feeds.xml"
+    },
+    {
+      "name": "Banque de France - Notes Éco",
+      "url": "https://blocnotesdeleco.banque-france.fr/rss.xml"
+    }
+  ],
+  "ollama": {
+    "host": "100.71.163.9:11434",
+    "model": "qwen2.5:7b"
+  },
+  "min_score": 6,
+  "max_articles_per_edition": 15
+}

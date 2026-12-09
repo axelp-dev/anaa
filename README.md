@@ -51,6 +51,32 @@ ollama pull qwen:2.5:7b
 
 4. Edit configuration file into `data/config.json` by adding your Ollama model & wanted RSS feeds. 
 
-## CLI Usage 
+## Database Management
 
-> TODO : Write this section
+Local database (`data/db.sqlite`) stores all extracted articles and their current state in the pipeline (`raw`, `extract_error`, `indexed`, `published`).
+
+### Inspect & Statistics
+
+```bash
+# Count number of articles by status
+sqlite3 data/db.sqlite "SELECT status, COUNT(*) AS total FROM articles GROUP BY status;"
+
+# Display theme repartition & average note
+sqlite3 data/db.sqlite "SELECT category, COUNT(*) AS nb, ROUND(AVG(score), 1) AS note_moy FROM articles WHERE score IS NOT NULL GROUP BY category;"
+
+# List top 15 articles for the next edition 
+sqlite3 data/db.sqlite "SELECT id, score, category, source, title FROM articles WHERE status = 'indexed' ORDER BY score DESC, published_at DESC LIMIT 15;"
+
+# Check side articles (score < 6)
+sqlite3 data/db.sqlite "SELECT id, score, source, title FROM articles WHERE status = 'indexed' AND score < 6 ORDER BY score DESC;"
+```
+
+### Reinit & Cleanup 
+
+```bash 
+# Force complete reindex
+sqlite3 data/db.sqlite "UPDATE articles SET status = 'raw', score = NULL, keywords = NULL, abstract = NULL, category = NULL WHERE status != 'extract_error';"
+
+# Re-generate daily EPUB without downloading more articles
+python -m src.cli reset indexed && python -m src.cli build
+```

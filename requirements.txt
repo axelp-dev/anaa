@@ -15,6 +15,7 @@ lxml==6.2.1
 ollama==0.6.5
 pydantic==2.14.4
 pydantic_core==2.50.5
+PySocks==1.7.1
 python-dateutil==4.0.0
 pytz==2026.6
 regex==2026.12.8

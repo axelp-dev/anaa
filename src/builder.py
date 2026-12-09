@@ -11,9 +11,9 @@ from pathlib import Path
 from ollama import Client
 from pydantic import BaseModel, Field
 
-from db import Article, get_candidates, get_config, mark_published
+from src.db import Article, get_candidates, get_config, mark_published
 
-OUTPUT_DIR = Path("output")
+OUTPUT_DIR = Path("data/output")
 
 SECTION_ORDER = [
     "Espace & Sciences",
